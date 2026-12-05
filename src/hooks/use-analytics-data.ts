@@ -9,6 +9,7 @@ import {
     getPopularPlaces,
     getDistrictStats,
     getFinancials,
+    getInterests,
     getNationalityStats,
     getGrowthMetrics,
     getSafeInsights,
@@ -93,28 +94,32 @@ export function useAnalyticsData(filters?: AnalyticsFilters) {
     const [operational, setOperational] = useState<any>(null);
     const [missing, setMissing] = useState<any>(null);
 
+    const startDate = filters?.startDate;
+    const endDate = filters?.endDate;
+
     useEffect(() => {
+        const activeFilters = startDate || endDate ? { startDate, endDate } : undefined;
         async function fetchData() {
             try {
                 setIsLoading(true);
                 setError(null);
 
-                console.log('🚀 Mission Control Fetching with filters:', filters);
+                console.log('🚀 Mission Control Fetching with filters:', activeFilters);
 
                 // Fetch all data in parallel with filters
                 const results = await Promise.allSettled([
-                    getKpiStats(filters),
-                    getTrends(filters),
-                    getPopularPlaces(filters),
-                    getDistrictStats(filters),
-                    getFinancials(filters),
-                    getNationalityStats(filters),
-                    getSafeInsights(filters),
-                    getOperationalInsights(filters),
-                    getMissingInsights(filters),
-                    getGrowthMetrics(filters)
+                    getKpiStats(activeFilters),
+                    getTrends(activeFilters),
+                    getPopularPlaces(activeFilters),
+                    getDistrictStats(activeFilters),
+                    getFinancials(activeFilters),
+                    getInterests(activeFilters),
+                    getNationalityStats(activeFilters),
+                    getSafeInsights(activeFilters),
+                    getOperationalInsights(activeFilters),
+                    getMissingInsights(activeFilters),
+                    getGrowthMetrics(activeFilters)
                 ]);
-                // ... rest of the result processing ...
 
                 // Process results
                 const [
@@ -123,6 +128,7 @@ export function useAnalyticsData(filters?: AnalyticsFilters) {
                     placesResult,
                     districtsResult,
                     financialsResult,
+                    interestsResult,
                     nationalitiesResult,
                     safeResult,
                     opsResult,
@@ -146,6 +152,9 @@ export function useAnalyticsData(filters?: AnalyticsFilters) {
 
                 // Set Financials
                 if (financialsResult.status === 'fulfilled') setFinancials(financialsResult.value);
+
+                // Set Psychographics (Interests)
+                if (interestsResult.status === 'fulfilled') setPsychographics(interestsResult.value || []);
 
                 // Set Nationalities
                 if (nationalitiesResult.status === 'fulfilled') setNationalities(nationalitiesResult.value || []);
@@ -179,7 +188,7 @@ export function useAnalyticsData(filters?: AnalyticsFilters) {
         }
 
         fetchData();
-    }, []);
+    }, [startDate, endDate]);
 
     return {
         kpis,
@@ -187,6 +196,7 @@ export function useAnalyticsData(filters?: AnalyticsFilters) {
         places,
         districts,
         financials,
+        psychographics,
         nationalities,
         safe,
         operational,

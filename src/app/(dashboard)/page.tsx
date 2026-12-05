@@ -65,12 +65,12 @@ export default function DashboardPage() {
         trends,
         places,
         districts,
-        scatter,
-        budgetTiers,
-        tripPace,
         financials,
+        nationalities,
         psychographics,
-        advancedStats,
+        safe,
+        operational,
+        missing,
         isLoading
     } = useAnalyticsData({ startDate: dateRange.startDate, endDate: dateRange.endDate });
 

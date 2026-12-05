@@ -24,6 +24,11 @@ export function OperationalInsightsCharts({ data: opsData }: { data: any }) {
         );
     }
 
+    const leadTime = Array.isArray(opsData.lead_time) ? opsData.lead_time : [];
+    const revenue = Array.isArray(opsData.revenue) ? opsData.revenue : [];
+    const discipline = Array.isArray(opsData.discipline) ? opsData.discipline : [];
+    const traffic = Array.isArray(opsData.traffic) ? opsData.traffic : [];
+
     return (
         <div className="space-y-6 mt-6">
             {/* Header is handled in page.tsx or we can add it here if needed, but styling suggests it's a section wrapper */}
@@ -37,7 +42,7 @@ export function OperationalInsightsCharts({ data: opsData }: { data: any }) {
                         <ResponsiveContainer>
                             <PieChart>
                                 <Pie
-                                    data={opsData.lead_time}
+                                    data={leadTime}
                                     dataKey="count"
                                     nameKey="category"
                                     cx="50%" cy="50%"
@@ -45,7 +50,7 @@ export function OperationalInsightsCharts({ data: opsData }: { data: any }) {
                                     innerRadius={40} // Donut style
                                     label
                                 >
-                                    {opsData.lead_time.map((entry: any, index: number) => (
+                                    {leadTime.map((entry: any, index: number) => (
                                         <Cell key={`cell-${index}`} fill={['#6366f1', '#ec4899', '#10b981', '#f59e0b'][index % 4]} />
                                     ))}
                                 </Pie>
@@ -60,8 +65,8 @@ export function OperationalInsightsCharts({ data: opsData }: { data: any }) {
                 <div className="p-6 bg-slate-900 border border-slate-800 rounded-xl">
                     <h3 className="text-slate-400 text-sm mb-4">District Economy (Total Revenue)</h3>
                     <div className="space-y-4">
-                        {opsData.revenue.length > 0 ? (
-                            opsData.revenue.map((item: any, i: number) => (
+                        {revenue.length > 0 ? (
+                            revenue.map((item: any, i: number) => (
                                 <div key={i} className="group">
                                     <div className="flex justify-between items-end mb-1">
                                         <span className="text-slate-300 text-sm font-medium">{item.district}</span>
@@ -86,7 +91,7 @@ export function OperationalInsightsCharts({ data: opsData }: { data: any }) {
                     <h3 className="text-slate-400 text-sm mb-4">Budget Discipline (Deviation %)</h3>
                     <div className="h-[250px] w-full">
                         <ResponsiveContainer>
-                            <BarChart data={opsData.discipline} layout="vertical" margin={{ left: 20 }}>
+                            <BarChart data={discipline} layout="vertical" margin={{ left: 20 }}>
                                 <XAxis type="number" hide />
                                 <YAxis dataKey="district" type="category" width={100} tick={{ fill: '#94a3b8', fontSize: 11 }} />
                                 <Tooltip
@@ -96,7 +101,7 @@ export function OperationalInsightsCharts({ data: opsData }: { data: any }) {
                                 />
                                 <ReferenceLine x={0} stroke="#475569" />
                                 <Bar dataKey="deviation_percent" barSize={20} radius={[0, 4, 4, 0]}>
-                                    {opsData.discipline.map((entry: any, index: number) => (
+                                    {discipline.map((entry: any, index: number) => (
                                         <Cell
                                             key={`cell-${index}`}
                                             fill={entry.deviation_percent > 0 ? '#ef4444' : '#10b981'}
@@ -117,11 +122,11 @@ export function OperationalInsightsCharts({ data: opsData }: { data: any }) {
                     <h3 className="text-slate-400 text-sm mb-4">Traffic Patterns (Day of Week)</h3>
                     <div className="h-[250px] w-full">
                         <ResponsiveContainer>
-                            <BarChart data={opsData.traffic}>
+                            <BarChart data={traffic}>
                                 <XAxis dataKey="day_name" tick={{ fill: '#94a3b8', fontSize: 12 }} tickLine={false} axisLine={false} />
                                 <Tooltip cursor={{ fill: '#1e293b' }} contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155' }} />
                                 <Bar dataKey="visits" fill="#3b82f6" radius={[4, 4, 0, 0]}>
-                                    {opsData.traffic.map((entry: any, index: number) => (
+                                    {traffic.map((entry: any, index: number) => (
                                         <Cell key={`cell-${index}`} fill={['Sat', 'Sun'].includes(entry.day_name) ? '#8b5cf6' : '#3b82f6'} />
                                     ))}
                                 </Bar>
