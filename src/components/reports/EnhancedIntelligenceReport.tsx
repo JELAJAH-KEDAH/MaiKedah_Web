@@ -128,7 +128,8 @@ const styles = StyleSheet.create({
 
     // Table Styles (WIDE)
     table: {
-        display: 'table',
+        display: 'flex',
+        flexDirection: 'column',
         width: 'auto',
         borderStyle: 'solid',
         borderWidth: 0,
@@ -252,17 +253,17 @@ export const EnhancedIntelligenceReport = ({ data, stats, advanced, nationalitie
         item.district,
         `RM ${item.total_planned.toLocaleString()}`,
         `RM ${item.total_spent.toLocaleString()}`,
-        <View style={[styles.badge, item.total_spent < item.total_planned ? styles.badgeDanger : styles.badgeSuccess]}>
+        <View key="status" style={[styles.badge, item.total_spent < item.total_planned ? styles.badgeDanger : styles.badgeSuccess]}>
             <Text>{item.total_spent < item.total_planned ? 'LEAKAGE' : 'SURPLUS'}</Text>
         </View>,
-        <IndicatorBar percentage={(item.total_spent / item.total_planned) * 100} />
+        <IndicatorBar key="bar" percentage={(item.total_spent / item.total_planned) * 100} />
     ]) || [];
 
     const districtTableData = operational?.revenue?.map((item: any) => [
         item.name,
         `RM ${item.total.toLocaleString()}`,
         `${item.trips} Trips`,
-        <IndicatorBar percentage={item.efficiency_score || 75} color="#6366f1" />
+        <IndicatorBar key="efficiency" percentage={item.efficiency_score || 75} color="#6366f1" />
     ]) || [];
 
     return (
@@ -424,7 +425,7 @@ export const EnhancedIntelligenceReport = ({ data, stats, advanced, nationalitie
                     <View style={{ flex: 1, padding: 15, backgroundColor: '#f8fafc', borderRadius: 6, borderLeftWidth: 4, borderLeftColor: '#f59e0b' }}>
                         <Text style={{ fontSize: 10, fontWeight: 'bold', marginBottom: 5, color: '#1e293b' }}>SATISFACTION CLASSIFICATION</Text>
                         <Text style={{ fontSize: 9, color: '#475569', lineHeight: 1.4 }}>
-                            Traveler satisfaction is highly correlated with "Historical" and "Nature" categories.
+                            Traveler satisfaction is highly correlated with &quot;Historical&quot; and &quot;Nature&quot; categories.
                             92% of users reaching Langkawi report a surplus in subjective value vs planned budget.
                         </Text>
                     </View>

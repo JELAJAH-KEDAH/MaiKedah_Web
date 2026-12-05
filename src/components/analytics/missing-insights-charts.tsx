@@ -73,7 +73,7 @@ export function MissingInsightsCharts({ data: extraStats }: { data: any }) {
                     )}
                 </div>
                 <p className="text-xs text-slate-500 mt-2 text-center">
-                    "Shock" means they spent way more than planned.
+                    &quot;Shock&quot; means they spent way more than planned.
                 </p>
             </div>
 

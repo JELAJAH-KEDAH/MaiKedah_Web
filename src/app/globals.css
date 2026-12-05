@@ -4,16 +4,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ===== Light Mode Theme (Default) ===== */
-@theme inline {
-  --radius: 0.625rem;
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
-}
-
 /* ===== CSS Custom Properties ===== */
 :root {
+  --radius: 0.625rem;
+
   /* Light Mode Colors */
   --background: 0 0% 100%;
   --foreground: 222.2 84% 4.9%;

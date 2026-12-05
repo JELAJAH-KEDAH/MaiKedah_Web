@@ -53,7 +53,7 @@ export function AnalyticsPreferenceCard({ data: hiddenGemData }: Props) {
                         Explorer Insight
                     </h4>
                     <p className="text-sm text-purple-600 dark:text-purple-400">
-                        <strong>{data.hidden.toLocaleString()} visits</strong> were to locations marked as "Hidden Gems".
+                        <strong>{data.hidden.toLocaleString()} visits</strong> were to locations marked as &quot;Hidden Gems&quot;.
                         Promoting off-path locations is working effectively.
                     </p>
                 </div>

@@ -182,7 +182,7 @@ export const IntelligenceReport = ({ data, stats, advanced, nationalities, segme
             <Page size="A4" style={styles.page}>
                 <View style={styles.header}>
                     <Text style={styles.brand}>MaiKedah Intelligence</Text>
-                    <Text style={styles.subtitle}>Strategically Optimizing Kedah's Tourism Economy • {new Date().toLocaleDateString()}</Text>
+                    <Text style={styles.subtitle}>Strategically Optimizing Kedah&apos;s Tourism Economy • {new Date().toLocaleDateString()}</Text>
                 </View>
 
                 {/* KPI ROW */}
